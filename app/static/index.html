@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hackathon AI 社会模拟 - 原型</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="left">
+          <div class="title">AI 社会模拟（原型）</div>
+          <div id="aiStatus" class="pill">AI: unknown</div>
+        </div>
+        <div class="right">
+          <div class="stat">Day <span id="day">-</span>/<span id="maxDays">-</span></div>
+          <div class="stat">AP <span id="ap">-</span></div>
+          <div class="stat">Stress <span id="stress">-</span></div>
+          <div class="stat">Duty <span id="duty">-</span></div>
+          <button id="openDiaryBtn" class="btn">日记</button>
+          <button id="shutdownBtn" class="btn danger">退出(关服)</button>
+          <button id="resetBtn" class="btn">重置</button>
+        </div>
+      </header>
+
+      <main class="stageShell">
+        <section class="mapPane">
+          <div id="worldMap" class="worldMap"></div>
+        </section>
+        <aside class="feedbackPane">
+          <div class="feedbackHead">
+            <h2>AI反馈</h2>
+            <div id="sceneHint" class="muted">等待输入</div>
+          </div>
+          <div id="feedbackStream" class="feedbackStream"></div>
+        </aside>
+        <div id="dataOverlay" class="dataOverlay hidden">
+          <div class="dataBackdrop"></div>
+          <div class="dataModal">
+            <div class="dataModalHead">
+              <h2>能力值与印象向量</h2>
+              <button id="closeDataBtn" class="btn">关闭</button>
+            </div>
+            <div id="dataModalBody" class="dataModalBody"></div>
+          </div>
+        </div>
+
+        <div id="netOverlay" class="dataOverlay hidden">
+          <div class="dataBackdrop"></div>
+          <div class="dataModal netModal">
+            <div class="dataModalHead netHead">
+              <h2>上网搜索</h2>
+              <button id="closeNetBtn" class="btn">关闭</button>
+            </div>
+            <div class="dataModalBody netBody">
+              <div class="netBar">
+                <div class="netPill">https://local.net/search</div>
+                <input id="netQuery" class="netInput" placeholder="输入要搜索的内容" />
+                <button id="netSearchBtn" class="btn primary">搜索</button>
+              </div>
+              <div id="netResults" class="netResults"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="diaryOverlay" class="dataOverlay hidden">
+          <div class="dataBackdrop"></div>
+          <div class="dataModal diaryModal">
+            <div class="dataModalHead diaryHead">
+              <h2>神父日记</h2>
+              <div class="diaryHeadActions">
+                <button id="copyDiaryBtn" class="btn">复制</button>
+                <button id="closeDiaryBtn" class="btn">关闭</button>
+              </div>
+            </div>
+            <div class="dataModalBody diaryBody">
+              <aside id="diaryList" class="diaryList"></aside>
+              <section class="diaryViewer">
+                <div id="diaryStatus" class="diaryStatus">尚未生成日记。</div>
+                <div id="diaryContent" class="diaryContent"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="dock">
+        <textarea id="playerText" class="dockInput" placeholder="左下角输入框：在当前地点输入行动指令"></textarea>
+        <div class="dockActions">
+          <button id="primaryBtn" class="btn primary">执行</button>
+          <button id="endTalkBtn" class="btn">结束对话</button>
+          <button id="sleepBtn" class="btn">休息(结束今天)</button>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
